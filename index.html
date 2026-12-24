@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><title>Anatomía en vivo</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Apuntá la cámara a una persona y mirá sus huesos, músculos, órganos, vasos y nervios ubicados sobre el cuerpo, con sus nombres.">
+<meta name="theme-color" content="#1b1513"><link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<main id="escena" aria-label="Vista anatómica">
+  <div id="fondo"><video id="video" playsinline muted></video><img id="foto" alt="" hidden></div>
+  <canvas id="gl"></canvas><canvas id="lineas"></canvas><div id="nombres"></div>
+  <p id="aviso" role="status" aria-live="polite"></p>
+</main>
+<section id="inicio">
+  <h1>Anatomía en vivo</h1>
+  <p>Apuntá la cámara a una persona: sus huesos, músculos y órganos aparecen ubicados sobre el cuerpo y se mueven con ella.</p>
+  <div class="ops"><button id="ir-camara" class="pri">Abrir la cámara</button><button id="ir-foto">Usar una foto</button><button id="ir-3d">Explorar en 3D</button></div>
+  <p class="nota">El video se procesa en este dispositivo y no se envía a ningún lado. Lo que ves es un modelo de referencia adaptado a la postura: no muestra el interior real de la persona ni sirve para diagnosticar.</p>
+  <button id="creditos" class="link">Créditos y alcance</button>
+</section>
+<header id="arriba" hidden>
+  <button id="volver" class="ico" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="buscar" class="ico" aria-label="Buscar una estructura"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6"/></svg></button><span></span>
+  <button id="girar" class="ico" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg></button>
+  <button id="ajustes" class="ico" aria-label="Ajustes de la vista"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+</header>
+<footer id="abajo" hidden>
+  <div id="capas" role="group" aria-label="Capas"></div>
+  <div class="fila"><div id="modo" role="radiogroup" aria-label="Nombres"><button role="radio" data-m="no">Ocultar</button><button role="radio" data-m="si">Nombres</button><button role="radio" data-m="quiz">Repaso</button></div><button id="pausa" aria-pressed="false">Congelar</button></div>
+</footer>
+<aside id="ficha" hidden aria-live="polite"></aside>
+<dialog id="dlg"></dialog>
+<input id="archivo" type="file" accept="image/*" hidden>
+<script type="module" src="app.js"></script>
+</body></html>
